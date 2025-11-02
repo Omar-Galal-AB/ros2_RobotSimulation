@@ -1,0 +1,155 @@
+# AI Habitat Configuration for ROS2 Robot Simulation
+# This file contains configuration parameters for the Habitat adapter
+
+# Habitat Simulator Settings
+habitat:
+  # Scene configuration
+  scene:
+    dataset: "default"
+    scene_id: "default"
+    
+  # Agent configuration
+  agent:
+    height: 1.5
+    radius: 0.1
+    sensor_height: 1.25
+    
+  # Sensors configuration
+  sensors:
+    rgb_sensor:
+      enabled: true
+      width: 640
+      height: 480
+      hfov: 90
+      position: [0.0, 1.25, 0.0]
+      
+    depth_sensor:
+      enabled: true
+      width: 640
+      height: 480
+      hfov: 90
+      position: [0.0, 1.25, 0.0]
+      min_depth: 0.0
+      max_depth: 10.0
+      
+  # Physics configuration
+  physics:
+    enabled: true
+    timestep: 0.01
+    
+  # Rendering configuration
+  rendering:
+    gpu_device_id: 0
+    enable_physics: true
+
+# Robot-specific configurations
+robots:
+  ur3:
+    dof: 6
+    joint_limits:
+      - [-3.14159, 3.14159]  # joint1
+      - [-3.14159, 3.14159]  # joint2
+      - [-3.14159, 3.14159]  # joint3
+      - [-3.14159, 3.14159]  # joint4
+      - [-3.14159, 3.14159]  # joint5
+      - [-3.14159, 3.14159]  # joint6
+    
+  ur5:
+    dof: 6
+    joint_limits:
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+    
+  ur10:
+    dof: 6
+    joint_limits:
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+      - [-3.14159, 3.14159]
+    
+  panda:
+    dof: 7
+    joint_limits:
+      - [-2.8973, 2.8973]   # joint1
+      - [-1.7628, 1.7628]   # joint2
+      - [-2.8973, 2.8973]   # joint3
+      - [-3.0718, -0.0698]  # joint4
+      - [-2.8973, 2.8973]   # joint5
+      - [-0.0175, 3.7525]   # joint6
+      - [-2.8973, 2.8973]   # joint7
+    
+  iiwa:
+    dof: 7
+    joint_limits:
+      - [-2.9671, 2.9671]
+      - [-2.0944, 2.0944]
+      - [-2.9671, 2.9671]
+      - [-2.0944, 2.0944]
+      - [-2.9671, 2.9671]
+      - [-2.0944, 2.0944]
+      - [-3.0543, 3.0543]
+    
+  irb120:
+    dof: 6
+    joint_limits:
+      - [-2.87979, 2.87979]
+      - [-1.91986, 1.91986]
+      - [-1.91986, 1.22173]
+      - [-2.79253, 2.79253]
+      - [-2.094395, 2.094395]
+      - [-6.98132, 6.98132]
+    
+  irb1200:
+    dof: 6
+    joint_limits:
+      - [-2.87979, 2.87979]
+      - [-1.74533, 2.26893]
+      - [-3.14159, 1.22173]
+      - [-5.06145, 5.06145]
+      - [-2.18166, 2.18166]
+      - [-6.98132, 6.98132]
+    
+  irb6640:
+    dof: 6
+    joint_limits:
+      - [-2.9671, 2.9671]
+      - [-1.1345, 1.8675]
+      - [-3.1416, 1.2217]
+      - [-5.0615, 5.0615]
+      - [-2.0944, 2.0944]
+      - [-6.9813, 6.9813]
+    
+  cr35ia:
+    dof: 6
+    joint_limits:
+      - [-3.14159, 3.14159]
+      - [-1.91986, 2.0944]
+      - [-2.35619, 2.79253]
+      - [-3.31613, 3.31613]
+      - [-2.18166, 2.18166]
+      - [-6.28319, 6.28319]
+
+# Adapter settings
+adapter:
+  # Publishing rate for robot state (Hz)
+  state_publish_rate: 10.0
+  
+  # Action execution timeout (seconds)
+  action_timeout: 30.0
+  
+  # Enable debug logging
+  debug: false
+  
+  # Coordinate frame transformations
+  coordinate_frames:
+    # Transformation from ROS2 to Habitat coordinates
+    ros_to_habitat:
+      translation: [0.0, 0.0, 0.0]
+      rotation: [0.0, 0.0, 0.0]  # euler angles (roll, pitch, yaw)
